@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 
 import 'package:kioclex/app.dart';
@@ -25,6 +26,9 @@ class _WordBookScreenState extends State<WordBookScreen> {
 
   /// 저장된 기록을 넣기 전에는 화면을 가려 둔다. (빈 기록으로 덮어쓰지 않도록)
   bool _ready = false;
+
+  /// 시스템 글자 배율. 화면이 버틸 수 있게 1.0~1.3 으로 제한한다.
+  double _textScale = 1;
 
   @override
   void initState() {
@@ -62,12 +66,30 @@ class _WordBookScreenState extends State<WordBookScreen> {
     }
   }
 
+  /// 처음 한 번, 그리고 시스템 글자 크기가 바뀔 때마다 불린다.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 19 는 HTML의 기본 글자 크기.
+    final scale = MediaQuery.textScalerOf(context).scale(19) / 19;
+    _textScale = scale.clamp(1.0, 1.3).toDouble();
+    if (_ready) _applyTextScale();
+  }
+
+  Future<void> _applyTextScale() async {
+    final platform = _web.platform;
+    // 안드로이드 WebView 자체 배율은 100%로 고정해 두 번 커지지 않게 한다.
+    if (platform is AndroidWebViewController) await platform.setTextZoom(100);
+    await _web.runJavaScript('setTextScale($_textScale)');
+  }
+
   Future<void> _restore() async {
     try {
       final saved = widget.store.load();
       if (saved != null) {
         await _web.runJavaScript('restore(${jsonEncode(saved)})');
       }
+      await _applyTextScale();
     } finally {
       if (mounted) setState(() => _ready = true);
     }

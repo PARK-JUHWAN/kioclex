@@ -17,6 +17,8 @@ dependencies:
   webview_flutter: ^4.10.0
   # iOS 밀어서 뒤로가기 설정
   webview_flutter_wkwebview: ^3.17.0
+  # 안드로이드 글자 배율 고정
+  webview_flutter_android: ^4.14.1
   # 외웠어 / 헷갈려 기록 저장
   shared_preferences: ^2.5.3
   web: ^1.1.2
