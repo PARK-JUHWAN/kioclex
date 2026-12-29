@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+*.iml
+*.log
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+**/ios/Flutter/.last_build_id
+
+# 원본 자료는 공개 저장소에 올리지 않는다
+*.pdf
+/icon.png

@@ -1,0 +1,45 @@
+name: kioclex
+description: "키오의 영어 단어장. 의학 영어 단어 1,676개를 카드로 외우는 개인 공부용 앱."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 화면 기본 위젯 (MaterialApp, Scaffold)
+  material_ui: ^1.14.0
+  # 단어장 화면(assets/vocab_final.html)을 띄운다
+  webview_flutter: ^4.10.0
+  # iOS 밀어서 뒤로가기 설정
+  webview_flutter_wkwebview: ^3.17.0
+  # 외웠어 / 헷갈려 기록 저장
+  shared_preferences: ^2.5.3
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+
+  # HTML이 fonts/ 를 상대 경로로 읽으므로 같은 assets 폴더 아래에 둔다.
+  assets:
+    - assets/vocab_final.html
+    - assets/fonts/
+    - assets/licenses/
+
+# assets/icon/icon.png 를 바꾼 뒤: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 21
